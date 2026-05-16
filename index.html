@@ -1,249 +1,454 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Archive / One-Page</title>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labubu Brawl (labubu大乱鬥) - All-in-One</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-      
-      :root {
-        --c-bg: #0A0A0A;
-        --c-surface: #121212;
-        --c-accent: #C5A059;
-        --c-border: rgba(255, 255, 255, 0.08);
-        --c-text: #E5E5E5;
-      }
+        :root {
+            --labubu-pink: #FFD1DC;
+            --labubu-cream: #FFFDF0;
+            --labubu-purple: #E0BBE4;
+            --labubu-blue: #B9E6FF;
+            --labubu-dark: #4A4A4A;
+        }
 
-      body {
-        background-color: var(--c-bg);
-        color: var(--c-text);
-        font-family: 'Inter', sans-serif;
-        margin: 0;
-        overflow-x: hidden;
-      }
+        body {
+            background-color: var(--labubu-cream);
+            color: var(--labubu-dark);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding-bottom: 80px;
+            min-h-screen: 100vh;
+        }
 
-      .serif { font-family: 'Playfair Display', serif; }
-      .tracking-widest-plus { letter-spacing: 0.3em; }
+        .bubbly-font {
+            font-family: 'ZCOOL KuaiLe', cursive;
+        }
 
-      /* Custom scrollbar */
-      ::-webkit-scrollbar { width: 4px; }
-      ::-webkit-scrollbar-track { background: #050505; }
-      ::-webkit-scrollbar-thumb { background: #222; border-radius: 0; }
-      ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+        .cartoon-border {
+            border: 4px solid var(--labubu-dark);
+            box-shadow: 4px 4px 0px var(--labubu-dark);
+        }
 
-      .glow-mesh {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        z-index: -1;
-        background: 
-          radial-gradient(circle at 10% 10%, rgba(197, 160, 89, 0.03) 0%, transparent 50%),
-          radial-gradient(circle at 90% 90%, rgba(197, 160, 89, 0.03) 0%, transparent 50%);
-        pointer-events: none;
-      }
+        .labubu-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem;
+            border: 4px solid var(--labubu-dark);
+            box-shadow: 4px 4px 0px var(--labubu-dark);
+            transition: all 0.2s;
+        }
 
-      .hero-title {
-        font-size: clamp(3.5rem, 12vw, 9rem);
-        line-height: 0.85;
-        letter-spacing: -0.05em;
-      }
+        .btn-cute {
+            background-color: var(--labubu-pink);
+            color: var(--labubu-dark);
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 1.25rem;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            border: 4px solid var(--labubu-dark);
+            box-shadow: 4px 4px 0px var(--labubu-dark);
+            cursor: pointer;
+            transition: all 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
-      .reveal {
-        opacity: 0;
-        transform: translateY(20px);
-        transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
-      }
+        .btn-cute:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--labubu-dark);
+        }
 
-      .reveal.active {
-        opacity: 1;
-        transform: translateY(0);
-      }
+        .btn-cute:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
 
-      .border-subtle { border-color: var(--c-border); }
+        .tab-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            opacity: 0.5;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .star-decoration {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #FFD700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .rarity-pill {
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            border: 2px solid var(--labubu-dark);
+        }
+
+        .hidden { display: none; }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float { animation: float 3s ease-in-out infinite; }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .shake { animation: shake 0.5s infinite; }
     </style>
-  </head>
-  <body>
-    <div class="glow-mesh"></div>
+</head>
+<body>
 
-    <nav id="navbar" class="fixed w-full z-50 transition-all duration-700 bg-transparent py-10 border-b border-transparent">
-      <div class="max-w-7xl mx-auto px-10 flex justify-between items-center">
-        <div class="flex items-center gap-12">
-          <div class="text-2xl serif tracking-tighter flex items-center gap-3">
-            <span>The Archive.</span>
-          </div>
-          <div class="hidden md:flex gap-8 items-center text-[10px] uppercase tracking-widest-plus opacity-50">
-            <a href="#features" class="hover:opacity-100 transition-opacity">Index</a>
-            <a href="#design" class="hover:opacity-100 transition-opacity">Portfolio</a>
-            <a href="#about" class="hover:opacity-100 transition-opacity">Collections</a>
-          </div>
-        </div>
+    <div class="max-w-4xl mx-auto px-4 py-8 relative">
+        <!-- Deco -->
+        <div class="star-decoration" style="top: 20px; left: 10px;"></div>
+        <div class="star-decoration" style="top: 100px; right: 20px;"></div>
+        <div class="star-decoration" style="bottom: 100px; left: 40px;"></div>
 
-        <div class="flex items-center gap-6">
-          <div class="flex items-center space-x-3">
-            <div class="w-1.5 h-1.5 rounded-full bg-[#C5A059] shadow-[0_0_8px_rgba(197,160,89,0.5)]"></div>
-            <span class="text-[9px] uppercase tracking-[0.2em] opacity-40">System_01</span>
-          </div>
-          <button class="px-6 py-2.5 bg-white text-black text-[10px] uppercase tracking-widest-plus font-bold hover:bg-[#C5A059] transition-all">
-            Enter
-          </button>
-        </div>
-      </div>
-    </nav>
-
-    <header class="relative pt-40 pb-24 px-10 min-h-screen flex items-center overflow-hidden">
-      <div class="absolute top-40 right-20 text-right opacity-10 hidden xl:block">
-        <span class="text-[240px] leading-none serif -mr-10">01</span>
-      </div>
-      
-      <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-20 items-center">
-        <div class="z-10">
-          <div class="inline-block px-4 py-1.5 bg-white/5 border border-white/10 rounded-sm text-[9px] font-bold tracking-[0.3em] text-[#C5A059] mb-8 uppercase">
-            Curated Study / MMXXVI
-          </div>
-          <h1 class="hero-title serif font-normal mb-10">
-            Ephemeral<br />
-            <span class="italic opacity-80 pl-8">Structures</span>
-          </h1>
-          <p class="text-xl font-light leading-relaxed opacity-60 max-w-lg mb-12 border-l border-white/10 pl-10">
-            A curated study on transient digital spaces. This volume documents the transition from physical form to absolute abstraction.
-          </p>
-          <div class="flex flex-wrap gap-6">
-            <button class="px-10 py-5 bg-white text-black text-[11px] font-bold uppercase tracking-widest-plus hover:bg-[#C5A059] transition-all flex items-center gap-3 group">
-              View Collection
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </button>
-            <button class="px-10 py-5 border border-white/10 text-[11px] font-bold uppercase tracking-widest-plus hover:bg-white/5 transition-all">
-              Technical Specs
-            </button>
-          </div>
-        </div>
-
-        <div class="relative hidden lg:block opacity-0 translate-y-10 transition-all duration-1000 ease-out" id="hero-image">
-          <div class="aspect-[4/5] bg-[#121212] border border-white/5 p-12 relative group overflow-hidden">
-            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-5"></div>
-            <div class="relative h-full border border-white/10 p-8 flex flex-col justify-between">
-              <div class="flex justify-between items-start">
-                <span class="text-[10px] uppercase tracking-widest-plus opacity-40">Volume_IV / IV</span>
-                <div class="text-right">
-                  <div class="text-[40px] serif italic leading-none text-[#C5A059]">88%</div>
-                  <div class="text-[9px] uppercase tracking-widest-plus opacity-40 mt-2">Saturation</div>
+        <!-- Header -->
+        <header class="flex items-center justify-between pt-8 pb-4 px-4 md:px-10 mb-8 relative z-10">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-[#FFD1DC] rounded-full cartoon-border flex items-center justify-center text-2xl">✨</div>
+                <div>
+                    <h1 class="text-4xl bubbly-font text-[#4A4A4A] tracking-wider">LABUBU 大亂鬥</h1>
+                    <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest leading-none">Adorable Battle Arena</p>
                 </div>
-              </div>
-              
-              <div class="space-y-6">
-                <div class="h-[1px] bg-white/5 w-full relative">
-                  <div id="progress-bar" class="h-full bg-[#C5A059] w-0 transition-all duration-[2500ms] ease-in-out delay-700"></div>
-                </div>
-                <div class="flex justify-between text-[9px] uppercase tracking-widest-plus opacity-30 font-mono">
-                  <span>Artifact_Scan</span>
-                  <span>MMXXVI_Complete</span>
-                </div>
-              </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </header>
+            <div class="hidden sm:flex gap-4">
+                <div class="bg-white px-6 py-2 rounded-full cartoon-border flex items-center gap-2">
+                    <span class="text-[#FFD1DC] text-xl">💖</span>
+                    <span id="points-display" class="font-bold">100</span>
+                </div>
+                <div class="bg-white px-6 py-2 rounded-full cartoon-border flex items-center gap-2">
+                    <span class="text-[#B9E6FF] text-xl">⭐</span>
+                    <span id="collection-count" class="font-bold">1</span>
+                </div>
+            </div>
+        </header>
 
-    <section id="features" class="py-32 px-10 bg-[#080808] border-y border-white/5">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row justify-between items-start mb-24 gap-8 reveal">
-          <div class="max-w-xl">
-            <p class="text-[10px] uppercase tracking-widest-plus text-[#C5A059] mb-6 font-bold">The Directory</p>
-            <h2 class="text-5xl serif mb-8 leading-tight">Exploring the intersection of brutalism and digital minimalism.</h2>
-          </div>
-          <div class="text-[40px] serif italic opacity-5 tracking-tighter">
-            Directory.index
-          </div>
+        <!-- Main Viewport -->
+        <div id="view-home" class="view">
+            <div class="flex flex-col items-center justify-center min-h-[50vh] py-12">
+                <div id="blind-box-container" class="relative mb-12">
+                    <div id="blind-box" class="w-64 h-64 bg-[#E0BBE4] rounded-[32px] cartoon-border flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none" style="background-image: radial-gradient(#fff 2px, transparent 2px); background-size: 30px 30px;"></div>
+                        <i data-lucide="package" class="w-32 h-32 text-white opacity-40"></i>
+                        <div class="absolute inset-0 flex items-center justify-center bubbly-font text-6xl text-white">?</div>
+                    </div>
+                </div>
+
+                <button id="draw-btn" class="btn-cute min-w-[240px] justify-center">
+                    <i data-lucide="sparkles"></i>
+                    開啟盲盒 🎁
+                </button>
+            </div>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-1px bg-white/5 border border-white/5">
-          <div class="p-12 bg-[#0A0A0A] hover:bg-[#111] transition-colors group reveal">
-            <span class="text-[10px] text-[#C5A059] font-mono mb-10 block opacity-50 uppercase tracking-widest">01 / Logic</span>
-            <h3 class="text-2xl serif mb-6">Instant Load</h3>
-            <p class="text-sm font-light leading-relaxed opacity-40">Encapsulated logic prevents common cross-scripting vulnerabilities while delivering peak performance.</p>
-          </div>
-          <div class="p-12 bg-[#0A0A0A] hover:bg-[#111] transition-colors group reveal" style="transition-delay: 100ms;">
-            <span class="text-[10px] text-[#C5A059] font-mono mb-10 block opacity-50 uppercase tracking-widest">02 / Form</span>
-            <h3 class="text-2xl serif mb-6">Fluid Identity</h3>
-            <p class="text-sm font-light leading-relaxed opacity-40">Built with modern CSS techniques for a layout that breathes across any viewport or device.</p>
-          </div>
-          <div class="p-12 bg-[#0A0A0A] hover:bg-[#111] transition-colors group reveal" style="transition-delay: 200ms;">
-            <span class="text-[10px] text-[#C5A059] font-mono mb-10 block opacity-50 uppercase tracking-widest">03 / Core</span>
-            <h3 class="text-2xl serif mb-6">Zero Overhead</h3>
-            <p class="text-sm font-light leading-relaxed opacity-40">The cleanest possible codebase for maximum performance and effortless long-term maintenance.</p>
-          </div>
+        <div id="view-collection" class="view hidden">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="bubbly-font text-3xl text-slate-700">我的收藏庫</h2>
+                <div class="bg-white px-4 py-2 rounded-full cartoon-border flex items-center gap-2">
+                    <i data-lucide="package" class="w-5 h-5 text-pink-400"></i>
+                    <span id="storage-count" class="font-bold">1 / 6</span>
+                </div>
+            </div>
+            <div id="collection-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+                <!-- Cards will be injected here -->
+            </div>
         </div>
-      </div>
-    </section>
 
-    <footer class="py-20 px-10 bg-[#0A0A0A] text-white/30 border-t border-white/5">
-      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
-        <div class="flex flex-col gap-4 text-center md:text-left">
-          <span class="text-[10px] uppercase tracking-widest-plus font-bold text-white">© 2026 THE ARCHIVE STUDIO</span>
-          <span class="text-[9px] uppercase tracking-widest-plus opacity-40">Berlin / Tokyo / New York</span>
+        <div id="view-battle" class="view hidden">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="bubbly-font text-3xl text-slate-700">大亂鬥競技場</h2>
+                <button id="reset-battle-btn" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 border-2 border-slate-100 px-3 py-1 rounded-full hover:bg-white">
+                    重置對戰
+                </button>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 mb-12">
+                <!-- P1 -->
+                <div class="flex flex-col items-center gap-4">
+                    <div id="p1-slot" class="w-56 h-72 bg-white rounded-[40px] cartoon-border flex flex-col p-4 shadow-xl transition-all">
+                        <div id="p1-img-container" class="flex-1 bg-slate-100 rounded-[30px] mb-3 flex items-center justify-center overflow-hidden">
+                            <i data-lucide="layout-grid" class="text-slate-300"></i>
+                        </div>
+                        <h4 id="p1-name" class="text-center font-bold text-lg leading-tight">PLAYER 1</h4>
+                    </div>
+                    <div class="bg-white px-4 py-1 rounded-full text-xs font-bold border-2 border-[#4A4A4A]">PLAYER 1</div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <div class="text-6xl bubbly-font text-white drop-shadow-[4px_4px_0px_#4A4A4A] mb-8">VS</div>
+                    <button id="start-battle-btn" class="btn-cute min-w-[160px] justify-center text-2xl" disabled>開戰啦!</button>
+                </div>
+
+                <!-- P2 -->
+                <div class="flex flex-col items-center gap-4">
+                    <div id="p2-slot" class="w-56 h-72 bg-white rounded-[40px] cartoon-border flex flex-col p-4 shadow-xl transition-all">
+                        <div id="p2-img-container" class="flex-1 bg-slate-100 rounded-[30px] mb-3 flex items-center justify-center overflow-hidden">
+                            <i data-lucide="layout-grid" class="text-slate-300"></i>
+                        </div>
+                        <h4 id="p2-name" class="text-center font-bold text-lg leading-tight">PLAYER 2</h4>
+                    </div>
+                    <div class="bg-white px-4 py-1 rounded-full text-xs font-bold border-2 border-[#4A4A4A]">PLAYER 2</div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t-4 border-[#4A4A4A]/10">
+                <p class="text-center text-xs font-bold text-slate-400 uppercase tracking-widest mb-6 bubbly-font">從收藏中選擇你的戰士</p>
+                <div id="selection-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-4">
+                    <!-- Options injected here -->
+                </div>
+            </div>
         </div>
-        <div class="flex gap-12 text-[9px] uppercase tracking-widest-plus">
-          <div class="flex flex-col gap-2">
-            <span class="opacity-30">Lat: 52.5200° N</span>
-            <span class="opacity-30">Long: 13.4050° E</span>
-          </div>
-          <div class="flex flex-col gap-2 text-right">
-            <span class="text-white">Local Time</span>
-            <span id="clock" class="opacity-60">--:--:--</span>
-          </div>
+
+        <!-- Navigation Bar -->
+        <nav class="fixed bottom-0 left-0 w-full h-16 bg-[#FFD1DC] border-t-4 border-[#4A4A4A] flex items-center justify-center gap-12 px-10 z-50">
+            <button onclick="showView('home')" id="nav-home" class="tab-btn active text-[#4A4A4A]">
+                <span class="text-xl">🏠</span> 大廳
+            </button>
+            <button onclick="showView('battle')" id="nav-battle" class="tab-btn text-[#4A4A4A]">
+                <span class="text-xl">⚔️</span> 對戰
+            </button>
+            <button onclick="showView('collection')" id="nav-collection" class="tab-btn text-[#4A4A4A]">
+                <span class="text-xl">🧸</span> 圖鑑
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-container" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4 hidden">
+        <div id="modal-content" class="labubu-card max-w-sm w-full relative">
+            <!-- Content injected here -->
         </div>
-      </div>
-    </footer>
+    </div>
 
     <script>
-      // Navigation effects
-      window.addEventListener('scroll', () => {
-        const nav = document.getElementById('navbar');
-        if (window.scrollY > 50) {
-          nav.classList.add('bg-[#0A0A0A]/95', 'backdrop-blur-xl', 'py-6', 'border-white/5');
-          nav.classList.remove('bg-transparent', 'py-10', 'border-transparent');
-        } else {
-          nav.classList.remove('bg-[#0A0A0A]/95', 'backdrop-blur-xl', 'py-6', 'border-white/5');
-          nav.classList.add('bg-transparent', 'py-10', 'border-transparent');
+        // --- DATA ---
+        const CHARACTERS = [
+            { id: "original", name: "Classic Labubu", rarity: "Common", description: "The original mischievous monster with a heart of gold.", image: "https://picsum.photos/seed/labubu-classic/300/300", stats: { attack: 50, defense: 40 } },
+            { id: "space", name: "Astro Labubu", rarity: "Rare", description: "Ready to explore the candy galaxy.", image: "https://picsum.photos/seed/labubu-space/300/300", stats: { attack: 65, defense: 70 } },
+            { id: "strawberry", name: "Berry Labubu", rarity: "Epic", description: "Sweet, juicy, and only a little bit sour!", image: "https://picsum.photos/seed/labubu-strawberry/300/300", stats: { attack: 75, defense: 55 } },
+            { id: "wizard", name: "Wizard Labubu", rarity: "Legendary", description: "Master of cute magic and sparkles.", image: "https://picsum.photos/seed/labubu-wizard/300/300", stats: { attack: 95, defense: 80 } },
+            { id: "ocean", name: "Diver Labubu", rarity: "Common", description: "Loves swimming with jellyfish.", image: "https://picsum.photos/seed/labubu-ocean/300/300", stats: { attack: 45, defense: 60 } },
+            { id: "forest", name: "Leafy Labubu", rarity: "Rare", description: "A master of camouflage.", image: "https://picsum.photos/seed/labubu-forest/300/300", stats: { attack: 60, defense: 65 } }
+        ];
+
+        // --- STATE ---
+        let ownedIds = ["original"];
+        let activeTab = "home";
+        let battleSelection = [null, null];
+
+        // --- UI HELPERS ---
+        function updateStats() {
+            document.getElementById('points-display').innerText = ownedIds.length * 100;
+            document.getElementById('collection-count').innerText = ownedIds.length;
+            document.getElementById('storage-count').innerText = `${ownedIds.length} / ${CHARACTERS.length}`;
         }
-      });
 
-      // Simple Clock
-      function updateClock() {
-        const now = new Date();
-        document.getElementById('clock').innerText = now.toLocaleTimeString('en-GB', { hour12: false });
-      }
-      setInterval(updateClock, 1000);
-      updateClock();
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`nav-${viewId}`).classList.add('active');
 
-      // Simple Reveal Animation
-      const reveal = () => {
-        const reveals = document.querySelectorAll('.reveal');
-        reveals.forEach(el => {
-          const windowHeight = window.innerHeight;
-          const revealTop = el.getBoundingClientRect().top;
-          const revealPoint = 100;
-          if (revealTop < windowHeight - revealPoint) {
-            el.classList.add('active');
-          }
-        });
-      };
+            if (viewId === 'collection') renderCollection();
+            if (viewId === 'battle') renderBattleSelection();
+        }
 
-      window.addEventListener('scroll', reveal);
-      window.addEventListener('load', () => {
-        reveal();
-        // Initial hero animations
-        setTimeout(() => {
-          document.getElementById('hero-image').classList.remove('opacity-0', 'translate-y-10');
-          document.getElementById('progress-bar').style.width = '88%';
-        }, 300);
-      });
+        function showModal(contentHtml) {
+            const modal = document.getElementById('modal-container');
+            const inner = document.getElementById('modal-content');
+            inner.innerHTML = contentHtml;
+            modal.classList.remove('hidden');
+        }
+
+        function hideModal() {
+            document.getElementById('modal-container').classList.add('hidden');
+        }
+
+        // --- DRAW LOGIC ---
+        document.getElementById('draw-btn').onclick = async () => {
+            const btn = document.getElementById('draw-btn');
+            const box = document.getElementById('blind-box');
+            
+            btn.disabled = true;
+            btn.innerText = "SHAKING...";
+            box.classList.add('shake');
+
+            // Delay
+            await new Promise(r => setTimeout(r, 2000));
+
+            const char = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+            if (!ownedIds.includes(char.id)) ownedIds.push(char.id);
+            
+            box.classList.remove('shake');
+            btn.disabled = false;
+            btn.innerHTML = '<i data-lucide="sparkles"></i> 開啟盲盒 🎁';
+            lucide.createIcons();
+            
+            updateStats();
+            
+            showModal(`
+                <button onclick="hideModal()" class="absolute top-4 right-4 p-2 bg-slate-100 rounded-full text-slate-500 hover:bg-slate-200">
+                    <i data-lucide="x"></i>
+                </button>
+                <div class="text-center">
+                    <div class="inline-block px-4 py-1 rounded-full text-[10px] font-bold uppercase mb-4 rarity-pill tracking-wider">NEW ACQUIRED!</div>
+                    <div class="w-48 h-48 mx-auto mb-6 rounded-2xl overflow-hidden cartoon-border">
+                        <img src="${char.image}" class="w-full h-full object-cover">
+                    </div>
+                    <h2 class="bubbly-font text-3xl text-slate-800 mb-2">${char.name}</h2>
+                    <div class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase mb-4 rarity-pill">${char.rarity}</div>
+                    <p class="text-slate-500 text-sm mb-6">${char.description}</p>
+                    <button onclick="hideModal()" class="btn-cute w-full justify-center">收進包包</button>
+                </div>
+            `);
+            lucide.createIcons();
+        };
+
+        // --- COLLECTION LOGIC ---
+        function renderCollection() {
+            const grid = document.getElementById('collection-grid');
+            grid.innerHTML = ownedIds.map(id => {
+                const char = CHARACTERS.find(c => c.id === id);
+                return `
+                    <div class="labubu-card p-4 flex flex-col items-center">
+                        <div class="w-full aspect-square rounded-xl overflow-hidden mb-4 cartoon-border">
+                            <img src="${char.image}" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="bubbly-font text-lg text-slate-800 text-center">${char.name}</h3>
+                        <div class="text-[10px] uppercase font-black opacity-50">${char.rarity}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- BATTLE LOGIC ---
+        function renderBattleSelection() {
+            const grid = document.getElementById('selection-grid');
+            grid.innerHTML = ownedIds.map(id => {
+                const char = CHARACTERS.find(c => c.id === id);
+                const isSelected = battleSelection.some(s => s?.id === id);
+                return `
+                    <button onclick="selectChar('${char.id}')" class="relative aspect-square rounded-xl overflow-hidden border-4 transition-all ${isSelected ? 'border-pink-500 scale-95' : 'border-white'}">
+                        <img src="${char.image}" class="w-full h-full object-cover">
+                        ${isSelected ? '<div class="absolute inset-0 bg-pink-500/20 flex items-center justify-center"><div class="w-8 h-8 bg-pink-500 rounded-full text-white font-bold flex items-center justify-center">✔</div></div>' : ''}
+                    </button>
+                `;
+            }).join('');
+            
+            updateBattleArena();
+        }
+
+        function selectChar(id) {
+            const char = CHARACTERS.find(c => c.id === id);
+            if (battleSelection[0] && battleSelection[0].id === id) battleSelection[0] = null;
+            else if (battleSelection[1] && battleSelection[1].id === id) battleSelection[1] = null;
+            else if (!battleSelection[0]) battleSelection[0] = char;
+            else if (!battleSelection[1]) battleSelection[1] = char;
+            
+            renderBattleSelection();
+        }
+
+        function updateBattleArena() {
+            const slots = [
+                { id: 'p1', selection: battleSelection[0] },
+                { id: 'p2', selection: battleSelection[1] }
+            ];
+            
+            slots.forEach(slot => {
+                const imgContainer = document.getElementById(`${slot.id}-img-container`);
+                const nameText = document.getElementById(`${slot.id}-name`);
+                
+                if (slot.selection) {
+                    imgContainer.innerHTML = `<img src="${slot.selection.image}" class="w-full h-full object-cover">`;
+                    nameText.innerText = slot.selection.name;
+                    nameText.classList.add('text-pink-500');
+                } else {
+                    imgContainer.innerHTML = `<i data-lucide="layout-grid" class="text-slate-300"></i>`;
+                    nameText.innerText = slot.id === 'p1' ? 'PLAYER 1' : 'PLAYER 2';
+                    nameText.classList.remove('text-pink-500');
+                }
+            });
+            
+            lucide.createIcons();
+            document.getElementById('start-battle-btn').disabled = !battleSelection[0] || !battleSelection[1];
+        }
+
+        document.getElementById('reset-battle-btn').onclick = () => {
+            battleSelection = [null, null];
+            renderBattleSelection();
+        };
+
+        document.getElementById('start-battle-btn').onclick = async () => {
+            const btn = document.getElementById('start-battle-btn');
+            btn.disabled = true;
+            btn.innerText = "戰鬥中...";
+            
+            await new Promise(r => setTimeout(r, 1500));
+            
+            const b1 = battleSelection[0];
+            const b2 = battleSelection[1];
+            const score1 = b1.stats.attack + b1.stats.defense + (Math.random() * 20);
+            const score2 = b2.stats.attack + b2.stats.defense + (Math.random() * 20);
+            const winner = score1 >= score2 ? b1 : b2;
+            
+            showModal(`
+                <div class="text-center pt-12">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-yellow-100 rounded-full border-8 border-white shadow-xl overflow-hidden">
+                        <img src="${winner.image}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="bubbly-font text-5xl text-yellow-500 mb-2">VICTORY!</div>
+                    <h2 class="bubbly-font text-3xl text-pink-500 mb-6">${winner.name} 獲勝!</h2>
+                    <button onclick="hideModal()" class="btn-cute w-full justify-center">結束對決</button>
+                </div>
+            `);
+            
+            btn.disabled = false;
+            btn.innerText = "開戰啦!";
+        };
+
+        // --- INIT ---
+        window.onload = () => {
+            lucide.createIcons();
+            updateStats();
+        };
     </script>
-  </body>
+</body>
 </html>
-
